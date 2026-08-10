@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-browser-agent"
+version = "1.0.0"
+description = "纯视觉驱动的浏览器自动化框架，内置 Moondream3 本地推理，零 DOM 依赖，开箱即用"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Vision Browser Agent Team" },
+]
+keywords = [
+    "browser-automation",
+    "computer-vision",
+    "moondream",
+    "playwright",
+    "visual-agent",
+    "ai-agent",
+    "no-dom",
+    "llama-cpp",
+    "vlm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "playwright>=1.40.0",
+    "requests>=2.31.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+local = [
+    "llama-cpp-python>=0.2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "isort>=5.0",
+]
+
+[project.scripts]
+vba = "vision_browser_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vision-browser-agent/vision-browser-agent"
+Issues = "https://github.com/vision-browser-agent/vision-browser-agent/issues"
+Documentation = "https://github.com/vision-browser-agent/vision-browser-agent#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
